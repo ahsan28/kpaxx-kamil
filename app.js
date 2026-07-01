@@ -1077,7 +1077,7 @@ function updateDockActive() {
   const targets = [
     ["#top", qs(".hero")],
     ["#play", qs("#play")],
-    ["#dictionary-search", qs("#dictionary")],
+    ["#dictionary", qs("#dictionary")],
     ["#translator", qs("#translator")],
     ["#indulge", qs("#indulge")],
   ].filter(([, element]) => element);
@@ -1091,6 +1091,37 @@ function updateDockActive() {
 
   qsa("[data-dock-link]").forEach((link) => {
     link.classList.toggle("active", link.getAttribute("href") === activeHref);
+  });
+}
+
+function installDockNavigation() {
+  qsa("[data-dock-link]").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      const href = link.getAttribute("href");
+      const target = href === "#top" ? qs("#top") : qs(href);
+      if (!href || !target) return;
+
+      event.preventDefault();
+      if (document.activeElement instanceof HTMLElement) {
+        document.activeElement.blur();
+      }
+
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      history.replaceState(null, "", href);
+      updateDockActive();
+    });
+  });
+}
+
+function normalizeLegacyHash() {
+  if (location.hash !== "#dictionary-search") return;
+  if (document.activeElement instanceof HTMLElement) {
+    document.activeElement.blur();
+  }
+  history.replaceState(null, "", "#dictionary");
+  requestAnimationFrame(() => {
+    qs("#dictionary").scrollIntoView({ block: "start" });
+    updateDockActive();
   });
 }
 
@@ -1293,6 +1324,8 @@ function fallbackCopy(text) {
 }
 
 function installListeners() {
+  installDockNavigation();
+
   qsa("[data-mode-button]").forEach((button) => {
     button.addEventListener("click", () => setMode(button.dataset.modeButton));
   });
@@ -1402,6 +1435,7 @@ function installListeners() {
 
 function init() {
   resizeCanvas();
+  normalizeLegacyHash();
   installListeners();
   renderDictionary();
   resetMatchGame({ silent: true });
