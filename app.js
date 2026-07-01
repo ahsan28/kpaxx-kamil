@@ -788,6 +788,8 @@ function renderDictionary() {
     card.type = "button";
     card.className = "dict-card";
     card.dataset.category = entry.category;
+    let touchStart = null;
+    let lastTouchActivation = 0;
     card.innerHTML = `
       <span class="dict-topline">
         <span class="dict-kpaxx">${escapeHtml(mode === "kpaxx" ? entry.kpaxx : entry.english)}</span>
@@ -796,10 +798,51 @@ function renderDictionary() {
       <span class="dict-english">${escapeHtml(mode === "kpaxx" ? entry.english : entry.kpaxx)}</span>
       <span class="dict-note">${escapeHtml(entry.note)}</span>
     `;
-    card.addEventListener("click", () => {
+    const openCard = () => {
       card.classList.toggle("open");
       burstFromElement(card, 18);
       showToast(`${entry.kpaxx} -> ${entry.english}`);
+    };
+    const activateTouch = (event, x, y) => {
+      if (!touchStart) return;
+      const moved = Math.hypot(x - touchStart.x, y - touchStart.y);
+      touchStart = null;
+      if (moved > 10) return;
+      event.preventDefault();
+      lastTouchActivation = Date.now();
+      openCard();
+    };
+    card.addEventListener("pointerdown", (event) => {
+      if (event.pointerType !== "touch") return;
+      touchStart = { x: event.clientX, y: event.clientY };
+    });
+    card.addEventListener("pointerup", (event) => {
+      if (event.pointerType !== "touch") return;
+      activateTouch(event, event.clientX, event.clientY);
+    });
+    card.addEventListener("pointercancel", () => {
+      touchStart = null;
+    });
+    card.addEventListener(
+      "touchstart",
+      (event) => {
+        if (window.PointerEvent) return;
+        const touch = event.changedTouches[0];
+        touchStart = { x: touch.clientX, y: touch.clientY };
+      },
+      { passive: true },
+    );
+    card.addEventListener("touchend", (event) => {
+      if (window.PointerEvent) return;
+      const touch = event.changedTouches[0];
+      activateTouch(event, touch.clientX, touch.clientY);
+    });
+    card.addEventListener("touchcancel", () => {
+      touchStart = null;
+    });
+    card.addEventListener("click", () => {
+      if (Date.now() - lastTouchActivation < 450) return;
+      openCard();
     });
     grid.appendChild(card);
   }

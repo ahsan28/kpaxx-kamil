@@ -1091,11 +1091,14 @@ h3 {
   color: var(--ink);
   background: rgba(255, 248, 232, 0.055);
   text-align: left;
+  touch-action: manipulation;
   transform: translateY(0);
   transition:
     transform 180ms ease,
     border-color 180ms ease,
     background-color 180ms ease;
+  user-select: none;
+  -webkit-tap-highlight-color: rgba(255, 184, 77, 0.18);
 }
 
 .dict-card:hover,
@@ -2019,7 +2022,9 @@ body.legend-mode .mark-glyph {
     max-height: min(50svh, 27rem);
     overflow-y: auto;
     overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
     padding-right: 0.25rem;
+    padding-bottom: 0.25rem;
     scrollbar-color: rgba(255, 184, 77, 0.55) rgba(255, 248, 232, 0.08);
     scrollbar-width: thin;
   }
