@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A playful KPAXX birthday page for Kamil, with a private language, games, memories, and a yearly rocket countdown."
+    />
+    <title>KPAXX Garage for Kamil</title>
+    <link rel="preload" href="assets/breakout-friendship.jpg" as="image" />
+    <link rel="preload" href="assets/kamil-cutout.png" as="image" />
+    <link rel="preload" href="assets/kamil-indulge-kl.jpg" as="image" />
+    <link rel="stylesheet" href="styles.css?v=kpaxx-burst-copy-10" />
+  </head>
+  <body>
+    <canvas id="spark-canvas" aria-hidden="true"></canvas>
+    <div class="ambient-grid" aria-hidden="true"></div>
+
+    <header class="topbar" data-elevated="false">
+      <a class="mark" href="#top" aria-label="KPAXX garage home">
+        <span class="mark-glyph">∞</span>
+        <span>Kpaxx Garage</span>
+      </a>
+
+      <nav class="nav-pills" aria-label="Site sections">
+        <a href="#play">Play</a>
+        <a href="#dictionary">Dictionary</a>
+        <a href="#translator">Translator</a>
+        <a href="#indulge">Indulge</a>
+        <a href="#timeline">Log</a>
+      </nav>
+
+      <div class="language-switch" role="group" aria-label="Language mode">
+        <button class="lang-option active" type="button" data-mode-button="kpaxx">KPAXX</button>
+        <button class="lang-option" type="button" data-mode-button="english">English</button>
+      </div>
+    </header>
+
+    <nav class="mobile-dock" aria-label="Quick sections">
+      <a href="#top" data-dock-link data-copy="nav.home">Home</a>
+      <a href="#play" data-dock-link data-copy="nav.play">Game</a>
+      <a href="#dictionary-search" data-dock-link data-copy="nav.words">Words</a>
+      <a href="#translator" data-dock-link data-copy="nav.translate">Convert</a>
+      <a href="#indulge" data-dock-link data-copy="nav.memory">Memory</a>
+    </nav>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-photo" aria-hidden="true"></div>
+        <div class="hero-vignette" aria-hidden="true"></div>
+
+        <div class="hero-content">
+          <p class="eyebrow" data-copy="hero.eyebrow">release protocol / tod7.01</p>
+          <h1 id="hero-title" data-copy="hero.title">Kamilfay deployed successfully.</h1>
+          <p class="hero-copy" data-copy="hero.copy">
+            top p a small birthday page for Kamil: the Polish can who made bugs,
+            jokes, and distance feel like xx own KPAXX garage.
+          </p>
+
+          <div class="hero-actions">
+            <button class="primary-action" type="button" data-trigger="birthday">
+              <span class="action-label" data-copy="hero.primary">kush the wish</span>
+              <span class="action-dot" aria-hidden="true"></span>
+            </button>
+            <a class="secondary-action" href="#dictionary" data-copy="hero.secondary">open garage</a>
+          </div>
+
+          <div class="status-strip" aria-label="Release status">
+            <span data-copy="hero.status1">build: v2026.07.01</span>
+            <span data-copy="hero.status2">made for hucans and KPAXX speakers</span>
+            <span data-copy="hero.status3">route: Poland / Bangladesh / Malaysia</span>
+          </div>
+        </div>
+
+        <button class="mascot" type="button" data-trigger="mascot" aria-label="Kamil mode">
+          <img src="assets/kamil-cutout.png" alt="" />
+          <span class="mascot-pulse" aria-hidden="true"></span>
+        </button>
+
+        <button class="scroll-cue" type="button" data-trigger="scroll-next" aria-label="Go to release note">
+          <span></span>
+        </button>
+      </section>
+
+      <section class="release-band" aria-labelledby="release-title">
+        <div class="section-inner release-grid">
+          <div class="release-copy">
+            <p class="eyebrow" data-copy="release.eyebrow">birthday release note</p>
+            <h2 id="release-title" data-copy="release.title">vKamil gained one more fear.</h2>
+            <p data-copy="release.copy">
+              improved: more smiles, more stories, more +G moments. kept: holy-poly
+              humor, calm debugging, and ddd throughput.
+            </p>
+          </div>
+          <div class="terminal" aria-label="Friendship release log">
+            <div class="terminal-bar">
+              <span></span><span></span><span></span>
+            </div>
+            <pre id="release-log" data-copy="release.log">git tag kamilfay-2026
+git push origin friendship
+
+status: +G
+known note: distance
+next: fork together again</pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="play-section" id="play" aria-labelledby="play-title">
+        <div class="section-inner">
+          <div class="section-heading">
+            <p class="eyebrow" data-copy="play.eyebrow">quick play / every fear fresh</p>
+            <h2 id="play-title" data-copy="play.title">Birthday launch and garage game.</h2>
+            <p data-copy="play.copy">
+              A small friendly corner: countdown to the next Kamilfay, launch a wish,
+              then match KPAXX words with their meanings.
+            </p>
+          </div>
+
+          <div class="play-grid">
+            <article class="rocket-card" aria-labelledby="countdown-title">
+              <div class="rocket-stage" aria-hidden="true">
+                <div class="rocket-path"></div>
+                <div class="rocket" id="birthday-rocket">
+                  <span class="rocket-body"></span>
+                  <span class="rocket-window"></span>
+                  <span class="rocket-flame"></span>
+                </div>
+                <div class="launch-pad">tod7</div>
+              </div>
+
+              <div class="play-card-copy">
+                <h3 id="countdown-title" data-copy="play.countdownTitle">Kamilfay rocket clock</h3>
+                <p id="countdown-status" data-copy="play.countdownCopy">
+                  Counting down to the next yearly birthday launch.
+                </p>
+              </div>
+
+              <div class="countdown-cells" aria-label="Birthday countdown">
+                <div class="time-cell">
+                  <strong id="countdown-days">--</strong>
+                  <span data-copy="play.days">fays</span>
+                </div>
+                <div class="time-cell">
+                  <strong id="countdown-hours">--</strong>
+                  <span data-copy="play.hours">hours</span>
+                </div>
+                <div class="time-cell">
+                  <strong id="countdown-minutes">--</strong>
+                  <span data-copy="play.minutes">finutes</span>
+                </div>
+                <div class="time-cell">
+                  <strong id="countdown-seconds">--</strong>
+                  <span data-copy="play.seconds">feconds</span>
+                </div>
+              </div>
+
+              <button class="play-action" type="button" data-trigger="launch-countdown" data-copy="play.launchButton">
+                launch wish
+              </button>
+            </article>
+
+            <article class="match-card" aria-labelledby="match-title">
+              <div class="play-card-copy">
+                <h3 id="match-title" data-copy="play.gameTitle">KPAXX lang game</h3>
+                <p data-copy="play.gameCopy">
+                  Match the tiny KPAXX packet with the slower hucan word. Six clean pairs and the garage admits KPAXX is better.
+                </p>
+              </div>
+
+              <div class="game-stats" aria-label="Game status">
+                <span><b id="game-matches">0</b>/<b id="game-total">0</b> <span data-copy="play.matches">matches</span></span>
+                <span><b id="game-moves">0</b> <span data-copy="play.moves">moves</span></span>
+              </div>
+
+              <div class="match-board" id="match-board" aria-live="polite"></div>
+
+              <button class="play-action ghost" type="button" data-trigger="reset-game" data-copy="play.resetButton">
+                reshuffle
+              </button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="dictionary-section" id="dictionary" aria-labelledby="dictionary-title">
+        <div class="section-inner">
+          <div class="section-heading">
+            <p class="eyebrow" data-copy="dictionary.eyebrow">level 2 / more shops</p>
+            <h2 id="dictionary-title" data-copy="dictionary.title">Interactive KPAXX garage.</h2>
+            <p data-copy="dictionary.copy">
+              Search and flip the words that make this small language work.
+            </p>
+          </div>
+
+          <div class="dictionary-layout">
+            <aside class="level-photo" aria-label="Level 2 more shops memory">
+              <img src="assets/level-two-more-shops.jpg" alt="Kamil pointing at a Level 2 More Shops sign" />
+              <div class="level-badge" data-copy="dictionary.badge">more words / more shops</div>
+            </aside>
+
+            <div class="dictionary-panel">
+              <label class="search-shell" for="dictionary-search">
+                <span data-copy="dictionary.searchLabel">find rule</span>
+                <input
+                  id="dictionary-search"
+                  type="search"
+                  autocomplete="off"
+                  placeholder="try: hucan, woily, mada, man, can..."
+                />
+              </label>
+
+              <div class="filter-row" aria-label="Dictionary filters">
+                <button class="filter active" type="button" data-filter="all" data-copy="dictionary.filterAll">xzy</button>
+                <button class="filter" type="button" data-filter="core" data-copy="dictionary.filterCore">core</button>
+                <button class="filter" type="button" data-filter="time" data-copy="dictionary.filterTime">fime</button>
+                <button class="filter" type="button" data-filter="work" data-copy="dictionary.filterWork">work</button>
+                <button class="filter" type="button" data-filter="feeling" data-copy="dictionary.filterFeeling">feeling</button>
+              </div>
+
+              <div id="dictionary-grid" class="dictionary-grid" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="translator-section" id="translator" aria-labelledby="translator-title">
+        <div class="section-inner translator-grid">
+          <div>
+            <p class="eyebrow" data-copy="translator.eyebrow">live converter</p>
+            <h2 id="translator-title" data-copy="translator.title">Write hucan. Receive KPAXX.</h2>
+            <p data-copy="translator.copy">
+              A high-signal communication engine: KPAXX compresses wishes, jokes, and impossible nuance into the most efficient private protocol.
+            </p>
+          </div>
+
+          <div class="converter">
+            <div class="converter-toolbar">
+              <button class="converter-mode active" type="button" data-convert-mode="to-kpaxx">English → KPAXX</button>
+              <button class="converter-mode" type="button" data-convert-mode="to-english">KPAXX → English</button>
+            </div>
+            <textarea id="converter-input" rows="6" spellcheck="false">Happy birthday Kamil. We can be thankful a lot. Humans cannot decode our dictionary, but this is okay.</textarea>
+            <div class="converter-output" id="converter-output" aria-live="polite"></div>
+            <div class="converter-actions">
+              <button type="button" data-trigger="sample">sample wish</button>
+              <button type="button" data-trigger="copy">copy output</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="map-band" aria-labelledby="map-title">
+        <div class="section-inner map-grid">
+          <div class="map-copy">
+            <p class="eyebrow" data-copy="map.eyebrow">friendship route</p>
+            <h2 id="map-title" data-copy="map.title">Poland / Bangladesh / Malaysia, same garage.</h2>
+            <p data-copy="map.copy">
+              Three places, one compact signal: friendship, jokes, and a language only xx fully understand.
+            </p>
+          </div>
+          <div class="route-orbit" aria-label="Friendship route diagram">
+            <button class="node node-pl" type="button" data-route-node="pl" aria-label="Poland route node">PL</button>
+            <button class="node node-bd" type="button" data-route-node="bd" aria-label="Bangladesh route node">BD</button>
+            <button class="node node-my" type="button" data-route-node="my" aria-label="Malaysia route node">MY</button>
+            <span class="orbit-line orbit-a"></span>
+            <span class="orbit-line orbit-b"></span>
+            <span class="orbit-core">xx</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="indulge-section" id="indulge" aria-labelledby="indulge-title">
+        <div class="section-inner indulge-grid">
+          <div class="indulge-photo">
+            <img src="assets/kamil-indulge-kl.jpg" alt="Kamil enjoying a night moment at Indulge in Kuala Lumpur" />
+            <button class="indulge-hotspot" type="button" data-trigger="indulge" aria-label="Activate Indulge mode">
+              <span>KL</span>
+            </button>
+          </div>
+          <div class="indulge-copy">
+            <p class="eyebrow" data-copy="indulge.eyebrow">indulge mode / KL night</p>
+            <h2 id="indulge-title" data-copy="indulge.title">A non-hucan enjoying the moment.</h2>
+            <p data-copy="indulge.copy">
+              Some memories are not work at all. Some are just Kamil smiling in Kuala Lumpur,
+              and the garage quietly saves the frame.
+            </p>
+            <div class="indulge-actions" aria-label="Indulge memory triggers">
+              <button type="button" data-indulge-token="indulge" data-copy="indulge.action1">indulge</button>
+              <button type="button" data-indulge-token="kl" data-copy="indulge.action2">KL night</button>
+              <button type="button" data-indulge-token="toast" data-copy="indulge.action3">👼 happy</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="timeline-section" id="timeline" aria-labelledby="timeline-title">
+        <div class="section-inner">
+          <div class="section-heading">
+            <p class="eyebrow" data-copy="timeline.eyebrow">git log --friendship</p>
+            <h2 id="timeline-title" data-copy="timeline.title">Small commits, long history.</h2>
+          </div>
+
+          <div class="timeline">
+            <article class="timeline-item">
+              <time>2018</time>
+              <h3 data-copy="timeline.2018.title">init: chat started</h3>
+              <p data-copy="timeline.2018.copy">From simple messages to office, trips, and first weird translations.</p>
+            </article>
+            <article class="timeline-item">
+              <time>2020</time>
+              <h3 data-copy="timeline.2020.title">feat: garage created</h3>
+              <p data-copy="timeline.2020.copy">Dictionary became a living place: holy, mada, dvd, xzy, and many impossible rules.</p>
+            </article>
+            <article class="timeline-item">
+              <time>2026</time>
+              <h3 data-copy="timeline.2026.title">release: Kamilfay</h3>
+              <p data-copy="timeline.2026.copy">A birthday page for the can who still makes hard things feel lighter.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="photo-memory" aria-label="Breakout memory">
+        <img src="assets/breakout-headless.jpg" alt="Breakout sign memory with Ahsan and Kamil" />
+        <div class="memory-caption">
+          <p class="eyebrow" data-copy="memory.eyebrow">hidden protocol</p>
+          <h2 data-copy="memory.title">Breakout mode remains available.</h2>
+          <p data-copy="memory.copy">Some memories already came with their own face privacy layer.</p>
+        </div>
+      </section>
+
+      <footer class="site-signoff" id="from-ahsan" aria-label="Site sign-off">
+        <div class="section-inner signoff-inner">
+          <p class="eyebrow" data-copy="signoff.eyebrow">cordial wish / tru words</p>
+          <p data-copy="signoff.copy">from Ahsan: happy Kamilfay, Kamil. top p tru wish: ddd 👼 for every bug, laugh, and KL memory.</p>
+        </div>
+      </footer>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="app.js?v=kpaxx-wish-burst-13" type="module"></script>
+  </body>
+</html>
